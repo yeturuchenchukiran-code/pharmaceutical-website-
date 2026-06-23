@@ -1,0 +1,106 @@
+/* =========================================
+   MOBILE MENU DRAWER SYSTEM
+========================================= */
+
+@media(min-width: 993px) {
+  .navbar-mobile {
+    display: none !important;
+  }
+}
+
+@media(max-width: 992px) {
+  .navbar-mobile {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 320px;
+    height: 100vh;
+    background: linear-gradient(135deg, #0a2620, #051410);
+    backdrop-filter: blur(15px);
+    border-left: 1px solid rgba(24,194,181,0.25);
+    z-index: 9995;
+    display: flex;
+    flex-direction: column;
+    padding: 100px 30px 40px 30px;
+    box-shadow: -10px 0 40px rgba(0,0,0,0.4);
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+  }
+
+  .navbar-mobile.active {
+    right: 0;
+  }
+
+  .navbar-mobile a {
+    font-size: 18px;
+    font-weight: 600;
+    color: #e0f5f3;
+    text-decoration: none;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(24,194,181,0.1);
+    display: flex;
+    align-items: center;
+    transition: color 0.3s ease, padding 0.3s ease, text-shadow 0.3s ease;
+    position: relative;
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  /* Keyframe for staggered premium link animations */
+  @keyframes slideInMenuLink {
+    from {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .navbar-mobile.active a {
+    animation: slideInMenuLink 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .navbar-mobile.active a:nth-child(1) { animation-delay: 0.1s; }
+  .navbar-mobile.active a:nth-child(2) { animation-delay: 0.18s; }
+  .navbar-mobile.active a:nth-child(3) { animation-delay: 0.26s; }
+  .navbar-mobile.active a:nth-child(4) { animation-delay: 0.34s; }
+  .navbar-mobile.active a:nth-child(5) { animation-delay: 0.42s; }
+  .navbar-mobile.active a:nth-child(6) { animation-delay: 0.50s; }
+
+  .navbar-mobile a::before {
+    content: '';
+    position: absolute;
+    left: -15px;
+    width: 4px;
+    height: 0;
+    background: #1be7d7;
+    border-radius: 2px;
+    transition: height 0.3s ease;
+  }
+
+  .navbar-mobile a:hover,
+  .navbar-mobile a.active {
+    color: #1be7d7;
+    padding-left: 15px;
+    text-shadow: 0 0 10px rgba(27,231,215,0.2);
+  }
+
+  .navbar-mobile a:hover::before,
+  .navbar-mobile a.active::before {
+    height: 60%;
+  }
+}
+
+@media(max-width: 480px) {
+  .navbar-mobile {
+    width: 100%;
+    right: -100%;
+    padding-top: 90px;
+  }
+  
+  .navbar-mobile.active {
+    right: 0;
+  }
+}

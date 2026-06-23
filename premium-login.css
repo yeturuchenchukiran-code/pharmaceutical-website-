@@ -1,0 +1,489 @@
+/* =========================================
+   PREMIUM LOGIN STYLES
+========================================= */
+
+/* Animated Background */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  z-index: -1;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+}
+
+.blob-1 {
+  width: 400px;
+  height: 400px;
+  background: white;
+  top: -100px;
+  left: -100px;
+  animation: blob-animation-1 8s infinite;
+}
+
+.blob-2 {
+  width: 300px;
+  height: 300px;
+  background: white;
+  bottom: -50px;
+  right: -50px;
+  animation: blob-animation-2 7s infinite;
+}
+
+.blob-3 {
+  width: 350px;
+  height: 350px;
+  background: white;
+  bottom: 200px;
+  right: 100px;
+  animation: blob-animation-3 9s infinite;
+}
+
+@keyframes blob-animation-1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(50px, 50px); }
+}
+
+@keyframes blob-animation-2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-50px, -50px); }
+}
+
+@keyframes blob-animation-3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -30px); }
+}
+
+/* Role Selection Screen */
+.role-selection-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.role-selection-content {
+  width: 100%;
+  max-width: 1200px;
+  animation: fadeIn 0.6s ease;
+}
+
+.role-header {
+  text-align: center;
+  margin-bottom: 60px;
+  color: white;
+}
+
+.role-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: slideDown 0.6s ease;
+}
+
+.role-header h1 {
+  font-size: 42px;
+  margin: 0 0 10px 0;
+  font-weight: 700;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.role-header p {
+  font-size: 18px;
+  margin: 0;
+  opacity: 0.95;
+}
+
+/* Role Cards Grid */
+.role-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.role-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 40px 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  animation: scaleIn 0.6s ease backwards;
+}
+
+.role-card:nth-child(1) { animation-delay: 0.1s; }
+.role-card:nth-child(2) { animation-delay: 0.2s; }
+.role-card:nth-child(3) { animation-delay: 0.3s; }
+.role-card:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.role-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Role Card Icon */
+.role-card-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: white;
+  margin: 0 auto 20px;
+  transition: all 0.3s ease;
+}
+
+.role-card:hover .role-card-icon {
+  transform: scale(1.1);
+}
+
+/* Role Specific Colors */
+.admin-card {
+  border-color: #f39c12;
+}
+
+.admin-card .role-card-icon {
+  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+}
+
+.admin-card:hover {
+  border-color: #f39c12;
+  background: rgba(243, 156, 18, 0.05);
+}
+
+.patient-card {
+  border-color: #667eea;
+}
+
+.patient-card .role-card-icon {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.patient-card:hover {
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.05);
+}
+
+.pharmacist-card {
+  border-color: #1abc9c;
+}
+
+.pharmacist-card .role-card-icon {
+  background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+}
+
+.pharmacist-card:hover {
+  border-color: #1abc9c;
+  background: rgba(26, 188, 156, 0.05);
+}
+
+.doctor-card {
+  border-color: #e74c3c;
+}
+
+.doctor-card .role-card-icon {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.doctor-card:hover {
+  border-color: #e74c3c;
+  background: rgba(231, 76, 60, 0.05);
+}
+
+/* Role Card Content */
+.role-card h2 {
+  font-size: 24px;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  color: #333;
+}
+
+.role-card p {
+  color: #666;
+  font-size: 14px;
+  margin: 0 0 20px 0;
+}
+
+/* Role Features */
+.role-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+  text-align: left;
+  background: #f5f7fa;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.role-features span {
+  font-size: 13px;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.role-features i {
+  font-size: 12px;
+  color: #1abc9c;
+}
+
+/* Role Select Button */
+.role-select-btn {
+  width: 100%;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.role-select-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.admin-card .role-select-btn {
+  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+}
+
+.admin-card .role-select-btn:hover {
+  box-shadow: 0 8px 20px rgba(243, 156, 18, 0.4);
+}
+
+.pharmacist-card .role-select-btn {
+  background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+}
+
+.pharmacist-card .role-select-btn:hover {
+  box-shadow: 0 8px 20px rgba(26, 188, 156, 0.4);
+}
+
+.doctor-card .role-select-btn {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.doctor-card .role-select-btn:hover {
+  box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+}
+
+/* Auth Container Updates */
+#loginContainer {
+  display: flex !important;
+}
+
+.auth-box {
+  max-width: 500px;
+}
+
+/* Back Button */
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #667eea;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 50;
+}
+
+.back-btn:hover {
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.back-btn i {
+  font-size: 16px;
+}
+
+/* Role Badge */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.role-badge i {
+  font-size: 14px;
+}
+
+/* Premium Title Updates */
+#loginTitle {
+  font-size: 26px !important;
+}
+
+#loginSubtitle {
+  font-size: 15px !important;
+}
+
+/* Demo Credentials Premium */
+#demoCredentials {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 24px 0;
+  font-size: 13px;
+}
+
+#demoCredentials p {
+  margin: 6px 0;
+}
+
+#demoCredentials code {
+  background: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+  .role-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .role-selection-container {
+    padding: 20px;
+  }
+
+  .role-header h1 {
+    font-size: 32px;
+  }
+
+  .role-header p {
+    font-size: 16px;
+  }
+
+  .role-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .role-card {
+    padding: 30px 20px;
+  }
+
+  .auth-container {
+    flex-direction: column !important;
+  }
+
+  .auth-illustration {
+    min-height: 200px;
+  }
+
+  .back-btn {
+    top: 10px;
+    left: 10px;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .role-header h1 {
+    font-size: 24px;
+  }
+
+  .role-card {
+    padding: 24px 16px;
+  }
+
+  .role-card h2 {
+    font-size: 20px;
+  }
+
+  .role-card p {
+    font-size: 13px;
+  }
+
+  .role-card-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+  }
+
+  .role-features {
+    padding: 12px;
+  }
+
+  .role-features span {
+    font-size: 12px;
+  }
+}

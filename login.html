@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PharmaCare - Login</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobile-menu.css">
+  <link rel="stylesheet" href="auth.css">
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    /* LOGIN PAGE SPECIFIC STYLES */
+    body {
+      background: radial-gradient(circle at center, #0d2422, #051111);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Background */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      animation: float 8s infinite alternate;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 350px;
+      height: 350px;
+      background: #18c2b5;
+      top: -100px;
+      left: -100px;
+    }
+
+    body::after {
+      width: 350px;
+      height: 350px;
+      background: #0d8f86;
+      bottom: -100px;
+      right: -100px;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(40px); }
+    }
+
+    /* Main Content Wrapper */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header styling for login page */
+    .header {
+      background: linear-gradient(135deg, rgba(10, 38, 32, 0.95), rgba(5, 20, 16, 0.95));
+      backdrop-filter: blur(25px);
+      border-bottom: 1px solid rgba(24, 194, 181, 0.2);
+      box-shadow: 0 8px 32px rgba(24, 194, 181, 0.15);
+    }
+
+    /* Login Form Container */
+   .login-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    transform: translateY(30px);
+}
+
+    /* Login Card */
+    .login-box {
+      width: 100%;
+      max-width: 450px;
+      padding: 45px;
+      border-radius: 30px;
+      background: rgba(24, 194, 181, 0.08);
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(24, 194, 181, 0.2);
+      box-shadow: 0 20px 60px rgba(24, 194, 181, 0.2),
+                  inset 0 1px 1px rgba(24, 194, 181, 0.1);
+    }
+
+    /* Badge */
+    .premium-badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 50px;
+      background: rgba(24, 194, 181, 0.12);
+      border: 1px solid rgba(24, 194, 181, 0.2);
+      color: #18c2b5;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    /* Logo */
+    .login-logo {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .login-logo img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+    }
+
+    .login-logo h2 {
+      color: #fff;
+      margin-top: 15px;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .login-logo p {
+      color: #94a3b8;
+      margin-top: 5px;
+    }
+
+    /* Form */
+    .form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    color: #e2e8f0;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .5px;
+}
+
+.form-group select,
+.form-group input {
+    width: 100%;
+    height: 60px;
+    padding: 0 20px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: all .35s ease;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.05),
+        0 8px 24px rgba(0,0,0,.15);
+}
+
+.form-group select option {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+/* Ultra Premium Focus Effect */
+.form-group select:focus,
+.form-group input:focus {
+    border-color: #00f5ff;
+
+    background: rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 0 0 4px rgba(0,245,255,.08),
+        0 0 20px rgba(0,245,255,.35),
+        0 0 40px rgba(139,92,246,.20);
+
+    transform: translateY(-2px);
+}
+
+/* Hover Effect */
+.form-group select:hover,
+.form-group input:hover {
+    border-color: rgba(0,245,255,.35);
+}
+    /* Button */
+    .login-btn {
+      width: 100%;
+      height: 60px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #18c2b5, #0d8f86);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.35s;
+      box-shadow: 0 15px 35px rgba(24, 194, 181, 0.35);
+    }
+
+    .login-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(24, 194, 181, 0.4);
+    }
+
+    /* Footer */
+    .footer-text {
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .footer-text a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .footer-text a:hover {
+      color: #fff;
+    }
+
+    .roles {
+      text-align: center;
+      color: #94a3b8;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 500px) {
+      .login-box {
+        width: 100%;
+        padding: 30px;
+      }
+
+      .login-logo h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="loader-box">
+      <!-- 3D LOGO -->
+      <div class="logo-3d">
+        <img src="logo.webp" alt="PharmaCare Logo">
+      </div>
+      <!-- TYPING TEXT -->
+      <h2 class="typing-text">Initializing PharmaCare...</h2>
+      <!-- LOADING BAR -->
+      <div class="loading-bar">
+        <div class="loading-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <div class="logo">
+        <a href="index.html">
+          <img src="logo.webp" alt="PharmaCare Logo">
+        </a>
+      </div>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </header>
+
+    <!-- Mobile Navigation overlay menu -->
+    <nav class="navbar-mobile" id="navbarMobile">
+      <a href="index.html">Home</a>
+      <a href="404.html">About</a>
+      <a href="404.html">Medicines</a>
+      <a href="404.html">Research</a>
+      <a href="404.html">Services</a>
+      <a href="404.html">Contact</a>
+      <a href="login.html" class="active">Login</a>
+    </nav>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Desktop Header -->
+    <header class="header" id="header">
+      <!-- BACKGROUND GLOW -->
+      <div class="bg-orb"></div>
+
+      <div class="container nav-container">
+        <!-- LOGO (HOME REDIRECT) -->
+        <a href="index.html" class="logo">
+          <img src="logo.webp" alt="PharmaCare Logo" class="logo-img">
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="navbar" id="navbar">
+          <a href="index.html">Home</a>
+          <a href="404.html">About</a>
+          <a href="404.html">Medicines</a>
+          <a href="404.html">Research</a>
+          <a href="404.html">Services</a>
+          <a href="404.html">Contact</a>
+          <a href="login.html" class="active">Login</a>
+        </nav>
+
+        <!-- RIGHT SIDE -->
+        <div class="nav-right">
+          <!-- Emergency Contact -->
+          <div class="nav-contact">
+            <div class="contact-icon">
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <div class="contact-info">
+              <span>24/7 Emergency</span>
+              <h4>+1 234 567 890</h4>
+            </div>
+          </div>
+
+          <!-- CTA Button -->
+          
+        </div>
+      </div>
+    </header>
+
+    <!-- Login Form Section -->
+    <section class="login-container">
+      <div class="login-box">
+        <div class="premium-badge">
+          ✨ PharmaCare Premium Access
+        </div>
+
+        <div class="login-logo">
+          <img src="logo.webp" alt="PharmaCare Logo">
+          <h2>PharmaCare</h2>
+          <p>Secure Healthcare Management System</p>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Select Role</label>
+            <select id="role" onchange="changePlaceholder()">
+              <option value="admin">Admin</option>
+              <option value="doctor">Doctor</option>
+              <option value="patient">Patient</option>
+              <option value="pharmacist">Pharmacist</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>User ID</label>
+            <input type="text" id="userId" placeholder="Enter Admin ID">
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter Password">
+          </div>
+
+          <button type="submit" class="login-btn">
+            Login Securely
+          </button>
+        </form>
+
+        <div class="footer-text">
+          <a href="#">Forgot Password?</a>
+        </div>
+
+        <div class="roles">
+    ✨ Admin • Doctor • Patient • Pharmacist ✨
+</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+  <script src="premium-login.js"></script>
+
+  <script>
+    function changePlaceholder() {
+      const role = document.getElementById("role").value;
+      const userId = document.getElementById("userId");
+
+      if (role === "admin") {
+        userId.placeholder = "Enter Admin ID";
+      } else if (role === "doctor") {
+        userId.placeholder = "Enter Doctor ID";
+      } else if (role === "patient") {
+        userId.placeholder = "Enter Patient ID";
+      } else {
+        userId.placeholder = "Enter Pharmacist ID";
+      }
+    }
+
+    // Handle login form submission
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const role = document.getElementById('role').value;
+        const userId = document.getElementById('userId').value;
+        const password = document.getElementById('loginPassword').value;
+
+        if (userId && password) {
+          // Store user session
+          localStorage.setItem('userRole', role);
+          localStorage.setItem('userId', userId);
+          localStorage.setItem('loginTime', new Date().toISOString());
+          
+          // Redirect to dashboard
+          window.location.href = 'dashboard.html';
+        } else {
+          alert('Please fill in all fields');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

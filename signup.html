@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - PharmaCare</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+
+<body>
+  <div class="auth-container">
+    <div class="auth-box signup-box">
+      <!-- Logo -->
+      <div class="auth-logo">
+        <img src="logo.webp" alt="PharmaCare Logo">
+        <h1>PharmaCare</h1>
+      </div>
+
+      <!-- Form Title -->
+      <h2>Create New Account</h2>
+      <p class="auth-subtitle">Join our healthcare community</p>
+
+      <!-- Error Message -->
+      <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+      <!-- Success Message -->
+      <div id="successMessage" class="success-message" style="display: none;"></div>
+
+      <!-- Signup Form -->
+      <form id="signupForm" class="auth-form">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input 
+              type="text" 
+              id="fullName" 
+              name="fullName" 
+              placeholder="Enter your full name"
+              required
+            >
+          </div>
+          <span class="error-text" id="nameError"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              placeholder="Enter your email"
+              required
+            >
+          </div>
+          <span class="error-text" id="emailError"></span>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <div class="input-group">
+            <i class="fas fa-phone"></i>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone" 
+              placeholder="Enter your phone number"
+              required
+            >
+          </div>
+          <span class="error-text" id="phoneError"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              placeholder="Create a strong password"
+              required
+            >
+            <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+          </div>
+          <span class="error-text" id="passwordError"></span>
+          <div class="password-strength" id="passwordStrength"></div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input 
+              type="password" 
+              id="confirmPassword" 
+              name="confirmPassword" 
+              placeholder="Confirm your password"
+              required
+            >
+            <i class="fas fa-eye toggle-password-confirm" id="toggleConfirmPassword"></i>
+          </div>
+          <span class="error-text" id="confirmPasswordError"></span>
+        </div>
+
+        <!-- User Type -->
+        <div class="form-group">
+          <label>I am a</label>
+          <div class="radio-group">
+            <label class="radio">
+              <input type="radio" name="userType" value="patient" checked>
+              <span>Patient</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="userType" value="pharmacist">
+              <span>Pharmacist</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="userType" value="doctor">
+              <span>Doctor</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="form-group">
+          <label class="checkbox">
+            <input type="checkbox" id="terms" name="terms" required>
+            <span>I agree to the <a href="#" class="link">Terms & Conditions</a> and <a href="#" class="link">Privacy Policy</a></span>
+          </label>
+          <span class="error-text" id="termsError"></span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="auth-btn">
+          <span>Create Account</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <!-- Login Link -->
+      <div class="auth-footer">
+        <p>Already have an account? <a href="login.html" class="auth-link">Login here</a></p>
+      </div>
+
+      <!-- Social Signup -->
+      <div class="social-login">
+        <p>Or sign up with</p>
+        <div class="social-buttons">
+          <button type="button" class="social-btn" title="Google Signup">
+            <i class="fab fa-google"></i>
+          </button>
+          <button type="button" class="social-btn" title="Facebook Signup">
+            <i class="fab fa-facebook"></i>
+          </button>
+          <button type="button" class="social-btn" title="Microsoft Signup">
+            <i class="fab fa-microsoft"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Illustration Side (Desktop) -->
+    <div class="auth-illustration">
+      <div class="illustration-content">
+        <i class="fas fa-user-check"></i>
+        <h3>Welcome to PharmaCare</h3>
+        <p>Register now to access personalized healthcare services</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="auth.js"></script>
+</body>
+
+</html>
